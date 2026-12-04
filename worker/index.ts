@@ -2,6 +2,10 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
+import portfolio from "../site/index.html?raw";
+import { createAccessGate } from "./access.mjs";
+const accessGate = createAccessGate({ portfolio });
+
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     let binding = ctx.props?.CONNECTORS;
@@ -23,7 +27,10 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    return accessGate(request, env, (authorized: Request, asset: boolean) => {
+      if (asset && env.ASSETS) return env.ASSETS.fetch(authorized);
+      return runWithConnectorBinding(binding, () => handler.fetch(authorized, env, ctx));
+    });
   },
 };
 

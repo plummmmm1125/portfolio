@@ -62,6 +62,8 @@ export default defineConfig(async ({ command }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          assets: { binding: "ASSETS", run_worker_first: true },
+          preview_urls: false,
           ...(command === "build" && portfolioPaused
             ? {
                 main: "./worker/paused.ts",

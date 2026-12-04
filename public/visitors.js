@@ -14,7 +14,7 @@
       }
     } catch { visitorId=undefined; }
     try {
-      const response=await fetch('/api/visits',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(visitorId?{visitorId}:{}),signal:AbortSignal.timeout(10000)});
+      const response=await fetch(new URL('api/visits', document.baseURI),{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(visitorId?{visitorId}:{}),signal:AbortSignal.timeout(10000)});
       if(!response.ok)throw new Error('unavailable');
       const data=await response.json();
       if(!Number.isSafeInteger(data.total)||data.total<0)throw new Error('invalid count');
