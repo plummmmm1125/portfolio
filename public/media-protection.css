@@ -1,0 +1,10 @@
+/* Keep photo interactions and keyboard navigation, while discouraging saving. */
+img,canvas,.media-protected{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.media-protected-position{position:relative}
+.media-watermark{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background-repeat:repeat;background-position:center;background-size:230px 150px}
+.lightbox-stage>.media-watermark{background-size:260px 170px}
+.media-protection-label{font-size:11px;color:#aab3a6;text-align:center;line-height:1.6}
+.media-protection-notice{position:fixed;z-index:10000;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,12px);width:max-content;max-width:calc(100% - 32px);padding:14px 20px;border-radius:12px;background:#242622ee;color:#fff;font-size:14px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.media-protection-notice.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:540px){.media-protection-label{font-size:10px}.media-watermark{background-size:185px 125px}}
+@media print{body>*{display:none!important}body::before{content:'李欣玉作品集 · 作品仅供在线预览，如需使用请联系 plum11252021@163.com';display:block;font:18px/1.8 sans-serif;color:#222}}
